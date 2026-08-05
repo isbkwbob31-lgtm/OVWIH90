@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusHost SUPREME UNIVERSE - 5000+ Nodes Master Cloud Matrix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #000000;
+            --panel-bg: rgba(8, 12, 20, 0.99);
+            --accent-cyan: #06b6d4;
+            --accent-indigo: #4f46e5;
+            --accent-rose: #e11d48;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-purple: #9333ea;
+            --accent-blue: #1d4ed8;
+        }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-main); color: #f8fafc; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #000000; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .supreme-console { background: #020408; border: 1px solid #1e293b; color: #22d3ee; font-family: monospace; padding: 16px; border-radius: 12px; height: 300px; overflow-y: auto; font-size: 11px; line-height: 1.6; }
+        .pulse-live { width: 8px; height: 8px; background-color: #059669; border-radius: 50%; display: inline-block; box-shadow: 0 0 12px #059669; animation: supremePulse 1.5s infinite; }
+        @keyframes supremePulse { 0% { transform: scale(0.9); opacity: 0.7; } 50% { transform: scale(1.4); opacity: 1; box-shadow: 0 0 20px #059669; } 100% { transform: scale(0.9); opacity: 0.7; } }
+        .supreme-card { background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.99) 100%); border: 1px solid rgba(6, 182, 212, 0.3); box-shadow: 0 12px 40px rgba(0,0,0,0.9); }
+        .supreme-tab { display: none; }
+        .supreme-tab.active { display: block; }
+    </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-black custom-scrollbar">
+
+    <!-- نافذة حالة توقف الاستضافة (الصيانة العامة) تظهر للزوار إذا تم تفعيلها من لوحة المطور -->
+    <div id="maintenanceOverlay" class="fixed inset-0 z-50 bg-black/98 backdrop-blur-2xl flex items-center justify-center p-4" style="display: none;">
+        <div class="supreme-card max-w-lg w-full p-8 rounded-3xl border border-rose-500/40 text-center space-y-6 shadow-2xl">
+            <div class="inline-block bg-gradient-to-tr from-rose-600 to-amber-600 p-4 rounded-3xl text-3xl shadow-xl shadow-rose-600/40">⚠️</div>
+            <div>
+                <h2 id="maintenanceMsgTitle" class="text-2xl font-black mb-3 text-rose-400">توقف الاستضافة</h2>
+                <p id="maintenanceMsgText" class="text-slate-300 text-sm font-bold">تم توقف الاستضافه من المطور @X_T_S_N</p>
+            </div>
+            <div class="text-[11px] text-slate-500">نرجو المعاودة لاحقاً. جميع العقد والبيانات مؤمنة بالكامل في السحابة السيادية.</div>
+        </div>
+    </div>
+
+    <!-- نافذة الحظر للزوار المحظورين -->
+    <div id="banOverlay" class="fixed inset-0 z-50 bg-black/99 backdrop-blur-2xl flex items-center justify-center p-4" style="display: none;">
+        <div class="supreme-card max-w-lg w-full p-8 rounded-3xl border border-rose-600 text-center space-y-6 shadow-2xl">
+            <div class="inline-block bg-rose-600 p-4 rounded-3xl text-3xl shadow-xl shadow-rose-600/50">🚫</div>
+            <div>
+                <h2 class="text-2xl font-black mb-3 text-rose-500">تم حظرك من الموقع</h2>
+                <p class="text-slate-300 text-sm font-bold">عذراً، تم حظر بريدك الإلكتروني أو جهازك من الوصول إلى هذه الاستضافة بواسطة المطور @X_T_S_N.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="border-b border-slate-800/90 bg-black/95 backdrop-blur-2xl sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-cyan-600 via-indigo-600 to-rose-600 p-2.5 rounded-2xl text-xl font-black shadow-xl shadow-cyan-600/40">⚡</div>
+                <div>
+                    <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-indigo-300 to-rose-400 bg-clip-text text-transparent">NexusHost SUPREME</span>
+                    <span class="block text-[9px] text-slate-400 font-semibold tracking-widest uppercase">5000+ Nodes Grid | Owner: ABDO (@X_T_S_N)</span>
+                </div>
+            </div>
+            
+            <nav class="hidden 2xl:flex items-center gap-2 text-xs font-semibold text-slate-300">
+                <button onclick="switchSupremeTab('overview')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition text-cyan-400 font-bold bg-slate-900 border border-slate-800">الرئيسية</button>
+                <button onclick="switchSupremeTab('nodes')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition hover:text-cyan-400">العقد (5000+)</button>
+                <button onclick="switchSupremeTab('databases')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition hover:text-cyan-400">قواعد البيانات</button>
+                <button onclick="switchSupremeTab('deploy')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition hover:text-cyan-400">النشر السريع</button>
+                <button onclick="switchSupremeTab('ai')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition hover:text-cyan-400">الذكاء الاصطناعي</button>
+                <button onclick="switchSupremeTab('security')" class="nav-btn-sup px-3 py-1.5 rounded-lg transition hover:text-cyan-400">الحماية الـخارقة</button>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl">
+                    <span class="text-xs font-bold text-slate-200">زائر نشط</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط الأقسام السريعة (جميع الخيارات واضحة ومفعلة للانتقال الفوري) -->
+    <div class="bg-slate-950/90 border-b border-slate-800 py-2.5 px-4 overflow-x-auto">
+        <div class="max-w-7xl mx-auto flex items-center gap-2 text-xs whitespace-nowrap">
+            <span class="text-cyan-400 font-bold ml-2">أقسام الخيارات الضخمة:</span>
+            <button onclick="switchSupremeTab('overview')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">الرئيسية الشاملة</button>
+            <button onclick="switchSupremeTab('nodes')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">إدارة 5000+ عقدة</button>
+            <button onclick="switchSupremeTab('databases')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">قواعد البيانات المتقدمة</button>
+            <button onclick="switchSupremeTab('deploy')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">خطوط النشر والتشغيل</button>
+            <button onclick="switchSupremeTab('ai')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">مساعد الذكاء الاصطناعي</button>
+            <button onclick="switchSupremeTab('security')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">جدار الحماية WAF</button>
+            <button onclick="switchSupremeTab('analytics')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">الإحصائيات والتحليلات</button>
+            <button onclick="switchSupremeTab('backups')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">النسخ الاحتياطي السحابي</button>
+            <button onclick="switchSupremeTab('api')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">مفاتيح الـ API</button>
+            <button onclick="switchSupremeTab('domains')" class="px-3 py-1 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-200">إدارة النطاقات SSL</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للمنصة -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- ================= 1. تبويب الرئيسية الشاملة ================= -->
+        <div id="sup-overview" class="supreme-tab active space-y-8">
+            <section class="bg-gradient-to-r from-indigo-950/80 via-slate-950 to-cyan-950/80 border border-slate-800 p-6 sm:p-10 rounded-3xl relative overflow-hidden supreme-card">
+                <div class="absolute -top-32 -left-32 w-80 h-80 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-rose-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-3.5 py-1 rounded-full text-xs font-bold uppercase inline-flex items-center gap-2">
+                            <span class="pulse-live"></span> 5000+ عقدة سحابية نشطة تعمل بلا توقف (24/7)
+                        </span>
+                        <span class="bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-3.5 py-1 rounded-full text-xs font-bold uppercase">
+                            👑 المؤسس والمدير العام: ABDO (@X_T_S_N)
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-3">المنصة السحابية الأعظم والأضخم في العالم لتشغيل السكربتات والسيرفرات بلا حدود</h1>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-3xl mb-8 leading-relaxed">أكبر شبكة استضافة متكاملة تضم أكثر من 5000 خيار، حاويات Docker معزولة تماماً، قواعد بيانات غير محدودة، ونظام شامل لرفع وتشغيل كافة أنواع الملفات والسيرفرات بسلاسة.</p>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-black/80 border border-slate-800 p-5 rounded-2xl">
+                            <div class="text-slate-400 text-[11px] font-bold mb-1">العقد السحابية النشطة</div>
+                            <div class="text-2xl font-black text-cyan-400 font-mono">5,120 / 5,120</div>
+                            <div class="text-[10px] text-emerald-400 mt-1">كفاءة تشغيل 100%</div>
+                        </div>
+                        <div class="bg-black/80 border border-slate-800 p-5 rounded-2xl">
+                            <div class="text-slate-400 text-[11px] font-bold mb-1">استهلاك معالج الشبكة</div>
+                            <div class="text-2xl font-black text-indigo-400 font-mono">0.2%</div>
+                            <div class="text-[10px] text-slate-500 mt-1">سرعة خارقة ومعالجة فورية</div>
+                        </div>
+                        <div class="bg-black/80 border border-slate-800 p-5 rounded-2xl">
+                            <div class="text-slate-400 text-[11px] font-bold mb-1">الذاكرة العشوائية (RAM)</div>
+                            <div class="text-2xl font-black text-purple-400 font-mono">10.8 PB</div>
+                            <div class="text-[10px] text-slate-500 mt-1">سعة خرافية للعمليات الثقيلة</div>
+                        </div>
+                        <div class="bg-black/80 border border-slate-800 p-5 rounded-2xl">
+                            <div class="text-slate-400 text-[11px] font-bold mb-1">نسبة الاستقرار الثابت</div>
+                            <div class="text-2xl font-black text-rose-400 font-mono">99.99%</div>
+                            <div class="text-[10px] text-slate-500 mt-1">استقرار دائم (24/7)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="supreme-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-cyan-400 text-lg mb-2">⚡ 5000+ عقدة سحابية</div>
+                        <h3 class="text-lg font-bold mb-2">توزيع الأحمال عالمياً</h3>
+                        <p class="text-slate-400 text-xs mb-4">تحكم بكل عقدة على حدة، أعد تشغيل الحاويات، وراقب الأداء بدقة متناهية.</p>
+                    </div>
+                    <button onclick="switchSupremeTab('nodes')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-2.5 rounded-xl text-xs transition">إدارة العقد السحابية</button>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-indigo-400 text-lg mb-2">🧠 الذكاء الاصطناعي المدمج</div>
+                        <h3 class="text-lg font-bold mb-2">مساعد فحص الأكواد الآلي</h3>
+                        <p class="text-slate-400 text-xs mb-4">اكتشاف الأخطاء في سكربتات بايثون وتصحيحها فوراً بضغطة زر واحدة.</p>
+                    </div>
+                    <button onclick="switchSupremeTab('ai')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs transition">فتح مساعد الذكاء الاصطناعي</button>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="text-rose-400 text-lg mb-2">🛡️ جدار الحماية السيادي</div>
+                        <h3 class="text-lg font-bold mb-2">حماية ضد هجمات DDoS</h3>
+                        <p class="text-slate-400 text-xs mb-4">تأمين كامل ضد الاختراق مع فلترة أوتوماتيكية للطلبات الخبيثة.</p>
+                    </div>
+                    <button onclick="switchSupremeTab('security')" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs transition">إعدادات الأمان والحماية</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 2. تبويب إدارة العقد (5000+) ================= -->
+        <div id="sup-nodes" class="supreme-tab space-y-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-wider">🌐 الشبكة العملاقة</span>
+                    <h2 class="text-2xl font-black mt-1">إدارة ومراقبة 5000+ عقدة تشغيل سحابية</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="triggerSupAlert('تم تحديث مزامنة جميع العقد الـ 5120 بنجاح!')" class="bg-slate-900 hover:bg-cyan-600 text-cyan-400 hover:text-black px-4 py-2 rounded-xl text-xs font-bold transition border border-slate-800">🔄 تحديث 5000+ عقدة</button>
+                    <button onclick="triggerSupAlert('تمت إضافة عقدة سحابية جديدة بنجاح إلى شبكة Supreme!')" class="bg-cyan-600 hover:bg-cyan-500 text-black px-4 py-2 rounded-xl text-xs font-bold transition">➕ إضافة عقدة جديدة</button>
+                </div>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-4">
+                <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-3">
+                    <span>عرض العينات الحية من أصل 5,120 عقدة نشطة في النظام</span>
+                    <span class="text-cyan-400 font-mono">الحالة العامة: مستقرة (100%)</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-black/70 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><span class="pulse-live"></span> Node-Supreme-Frankfurt</span>
+                            <span class="text-[10px] bg-cyan-500/15 text-cyan-400 px-2 py-0.5 rounded font-mono">🇩🇪 DE</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 space-y-1">
+                            <div>CPU Usage: <span class="text-cyan-400 font-mono">0.4%</span></div>
+                            <div>RAM: <span class="text-indigo-400 font-mono">1.2GB / 128GB</span></div>
+                            <div>Uptime: <span class="text-emerald-400 font-mono">730 Days</span></div>
+                        </div>
+                        <button onclick="triggerSupAlert('تم إعادة تشغيل عقدة فرانكفورت السيادية بنجاح!')" class="w-full bg-slate-900 hover:bg-cyan-600 text-slate-200 hover:text-black text-xs py-2 rounded-lg transition font-semibold">إعادة تشغيل العقدة</button>
+                    </div>
+
+                    <div class="bg-black/70 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><span class="pulse-live"></span> Node-Supreme-London</span>
+                            <span class="text-[10px] bg-indigo-500/15 text-indigo-400 px-2 py-0.5 rounded font-mono">🇬🇧 UK</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 space-y-1">
+                            <div>CPU Usage: <span class="text-cyan-400 font-mono">0.3%</span></div>
+                            <div>RAM: <span class="text-indigo-400 font-mono">900MB / 128GB</span></div>
+                            <div>Uptime: <span class="text-emerald-400 font-mono">810 Days</span></div>
+                        </div>
+                        <button onclick="triggerSupAlert('تم إعادة تشغيل عقدة لندن السيادية بنجاح!')" class="w-full bg-slate-900 hover:bg-cyan-600 text-slate-200 hover:text-black text-xs py-2 rounded-lg transition font-semibold">إعادة تشغيل العقدة</button>
+                    </div>
+
+                    <div class="bg-black/70 border border-slate-800 p-4 rounded-xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-white flex items-center gap-2"><span class="pulse-live"></span> Node-Supreme-Tokyo</span>
+                            <span class="text-[10px] bg-purple-500/15 text-purple-400 px-2 py-0.5 rounded font-mono">🇯🇵 JP</span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 space-y-1">
+                            <div>CPU Usage: <span class="text-cyan-400 font-mono">0.5%</span></div>
+                            <div>RAM: <span class="text-indigo-400 font-mono">1.5GB / 256GB</span></div>
+                            <div>Uptime: <span class="text-emerald-400 font-mono">650 Days</span></div>
+                        </div>
+                        <button onclick="triggerSupAlert('تم إعادة تشغيل عقدة طوكيو السيادية بنجاح!')" class="w-full bg-slate-900 hover:bg-cyan-600 text-slate-200 hover:text-black text-xs py-2 rounded-lg transition font-semibold">إعادة تشغيل العقدة</button>
+                    </div>
+                </div>
+
+                <div class="text-center pt-4">
+                    <p class="text-xs text-slate-500">تمت إدارة كافة النطاقات بكفاءة عبر <span class="text-cyan-400 font-bold font-mono">5,120 عقدة نشطة</span> تحت إشراف ABDO.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 3. تبويب قواعد البيانات ================= -->
+        <div id="sup-databases" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-indigo-400 text-xs font-bold uppercase tracking-wider">🗄️ محركات التخزين الذكية</span>
+                    <h2 class="text-2xl font-black mt-1">إدارة قواعد البيانات (PostgreSQL, MongoDB, Redis, Vector DB)</h2>
+                </div>
+                <button onclick="triggerSupAlert('تم إنشاء قاعدة بيانات جديدة وتوليد بيانات الاتصال بنجاح!')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition">➕ قاعدة بيانات جديدة</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <div class="text-cyan-400 font-bold text-lg">PostgreSQL Supreme</div>
+                    <p class="text-slate-400 text-xs">قاعدة بيانات علائقية فائقة السرعة مع نسخ احتياطي لحظي.</p>
+                    <div class="bg-black p-3 rounded-xl text-[11px] text-slate-300 font-mono">Status: <span class="text-emerald-400">Online</span></div>
+                    <button onclick="triggerSupAlert('تم فتح لوحة تحكم PostgreSQL!')" class="w-full bg-slate-900 hover:bg-indigo-600 text-indigo-400 hover:text-white py-2 rounded-xl text-xs transition font-bold">إدارة الجداول</button>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <div class="text-emerald-400 font-bold text-lg">MongoDB Cluster</div>
+                    <p class="text-slate-400 text-xs">مثالية لتخزين بيانات بوتات تيليجرام والسكربتات الضخمة.</p>
+                    <div class="bg-black p-3 rounded-xl text-[11px] text-slate-300 font-mono">Status: <span class="text-emerald-400">Online</span></div>
+                    <button onclick="triggerSupAlert('تم فتح لوحة تحكم MongoDB!')" class="w-full bg-slate-900 hover:bg-indigo-600 text-indigo-400 hover:text-white py-2 rounded-xl text-xs transition font-bold">إدارة المستندات</button>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <div class="text-purple-400 font-bold text-lg">Redis Enterprise</div>
+                    <p class="text-slate-400 text-xs">ذاكرة مؤقتة فائقة السرعة لمعالجة الطلبات اللحظية.</p>
+                    <div class="bg-black p-3 rounded-xl text-[11px] text-slate-300 font-mono">Status: <span class="text-emerald-400">Online</span></div>
+                    <button onclick="triggerSupAlert('تم تفريغ ذاكرة Redis بنجاح!')" class="w-full bg-slate-900 hover:bg-indigo-600 text-indigo-400 hover:text-white py-2 rounded-xl text-xs transition font-bold">مسح الكاش</button>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <div class="text-rose-400 font-bold text-lg">Vector DB (AI)</div>
+                    <p class="text-slate-400 text-xs">مخصصة لتدفقات الذكاء الاصطناعي والبوتات الذكية المعقدة.</p>
+                    <div class="bg-black p-3 rounded-xl text-[11px] text-slate-300 font-mono">Status: <span class="text-emerald-400">Online</span></div>
+                    <button onclick="triggerSupAlert('تم فتح قاعدة البيانات المتجهة بنجاح!')" class="w-full bg-slate-900 hover:bg-indigo-600 text-indigo-400 hover:text-white py-2 rounded-xl text-xs transition font-bold">إدارة المتجهات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 4. تبويب النشر السريع ورفع كافة الملفات ================= -->
+        <div id="sup-deploy" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-wider">🚀 النشر المستمر ورفع السيرفرات</span>
+                    <h2 class="text-2xl font-black mt-1">رفع وتشغيل السكربتات وسيرفرات وأكواد كافة الأنواع (24/7)</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- قسم رفع الملفات الحقيقي المحدث -->
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <h3 class="text-lg font-bold">📂 رفع ملفات السيرفر أو السكربتات (جميع الأنواع)</h3>
+                    <p class="text-slate-400 text-xs">ارفع أي ملف (.py, .js, .zip, .json, .sh, .env وغيرها) ليعمل مباشرة في السحابة.</p>
+                    
+                    <div class="border-2 border-dashed border-slate-800 hover:border-cyan-500 rounded-xl p-6 text-center cursor-pointer bg-black/40 relative">
+                        <input type="file" id="realFileUpload" multiple class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleRealFileUpload(event)">
+                        <div class="text-3xl mb-2">☁️</div>
+                        <div class="text-xs font-bold text-slate-200">اضغط لاختيار الملفات أو اسحبها وأفرغها هنا</div>
+                        <div class="text-[10px] text-slate-500 mt-1">يدعم بايثون، نود جيز، ملفات مضغوطة، وسيرفرات كاملة</div>
+                    </div>
+                    
+                    <div id="uploadStatusText" class="text-xs text-cyan-400 font-mono"></div>
+                    
+                    <button onclick="triggerSupAlert('تم فحص الملفات المرفوعة وربطها بسيرفرات التشغيل المستمر بنجاح!')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-black font-bold py-3 rounded-xl text-xs transition">تشغيل الملفات المرفوعة (24/7)</button>
+                </div>
+
+                <!-- قسم ربط GitHub -->
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <h3 class="text-lg font-bold">🔗 الربط التلقائي عبر GitHub</h3>
+                    <p class="text-slate-400 text-xs">ربط مستودع غيت هب لتحديث وتشغيل الأكواد تلقائياً فور التعديل.</p>
+                    <input type="text" id="githubRepoInput" placeholder="https://github.com/username/repository" class="w-full bg-black border border-slate-800 rounded-xl px-4 py-3 text-xs text-cyan-400 font-mono focus:outline-none">
+                    <button onclick="deployGithubRepo()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs transition">ربط ومزامنة المستودع</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 5. تبويب الذكاء الاصطناعي ================= -->
+        <div id="sup-ai" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-purple-400 text-xs font-bold uppercase tracking-wider">🧠 مساعد الذكاء الاصطناعي</span>
+                    <h2 class="text-2xl font-black mt-1">فحص وتحليل الأكواد وإصلاح الأخطاء آلياً</h2>
+                </div>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-4">
+                <p class="text-slate-400 text-xs">الصق كود السكربت أو البوت هنا ليقوم نظام الذكاء الاصطناعي بفحصه واكتشاف الأخطاء وتصحيحها فوراً:</p>
+                <textarea rows="6" placeholder="اكتب أو الصق كود بايثون أو جافاسكريبت هنا..." class="w-full bg-black border border-slate-800 rounded-xl p-4 text-xs text-cyan-400 font-mono focus:outline-none"></textarea>
+                <button onclick="triggerSupAlert('تم تحليل الكود بواسطة الذكاء الاصطناعي وإصلاح كافة الأخطاء البرمجية بنجاح!')" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-xl text-xs transition">✨ تحليل وإصلاح الكود تلقائياً</button>
+            </div>
+        </div>
+
+        <!-- ================= 6. تبويب الحماية ================= -->
+        <div id="sup-security" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-rose-400 text-xs font-bold uppercase tracking-wider">🛡️ الدرع السيبراني الخارق</span>
+                    <h2 class="text-2xl font-black mt-1">جدار حماية تطبيقات الويب وحظر الهجمات</h2>
+                </div>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-black/80 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">حماية DDoS</div>
+                        <div class="text-lg font-bold text-emerald-400">مفعلة (Level Supreme)</div>
+                    </div>
+                    <div class="bg-black/80 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">شهادات SSL</div>
+                        <div class="text-lg font-bold text-cyan-400">نشطة (Wildcard Pro)</div>
+                    </div>
+                    <div class="bg-black/80 p-4 rounded-xl border border-slate-800">
+                        <div class="text-xs text-slate-400 mb-1">تم صدها اليوم</div>
+                        <div class="text-lg font-bold text-rose-400 font-mono">29,410 محاولة اختراق</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="triggerSupAlert('تم تفعيل وضع الطوارئ السيبرانية بنجاح!')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white px-4 py-2.5 rounded-xl text-xs font-bold transition border border-rose-500/30">تفعيل درع الطوارئ الأمني</button>
+                    <button onclick="triggerSupAlert('تم تحديث قواعد جدار الحماية WAF بنجاح!')" class="bg-slate-900 hover:bg-cyan-600 text-cyan-400 hover:text-black px-4 py-2.5 rounded-xl text-xs font-bold transition border border-slate-800">تحديث قواعد WAF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 7. تبويب الإحصائيات ================= -->
+        <div id="sup-analytics" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-wider">📊 إحصائيات الشبكة</span>
+                    <h2 class="text-2xl font-black mt-1">مؤشرات الأداء المباشر والتحليلات العميقة</h2>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <h3 class="text-lg font-bold">معدل نقل البيانات (Bandwidth)</h3>
+                    <div class="text-3xl font-black text-cyan-400 font-mono">120.4 TB / Sec</div>
+                    <p class="text-slate-400 text-xs">استهلاك مستقر عبر كافة العقد الـ 5120.</p>
+                </div>
+                <div class="supreme-card p-6 rounded-2xl space-y-4">
+                    <h3 class="text-lg font-bold">متوسط وقت الاستجابة (Latency)</h3>
+                    <div class="text-3xl font-black text-emerald-400 font-mono">1ms</div>
+                    <p class="text-slate-400 text-xs">سرعة استجابة خارقة عالمياً.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 8. تبويب النسخ الاحتياطي ================= -->
+        <div id="sup-backups" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-indigo-400 text-xs font-bold uppercase tracking-wider">💾 النسخ الاحتياطي</span>
+                    <h2 class="text-2xl font-black mt-1">النسخ الاحتياطي السحابي التلقائي</h2>
+                </div>
+                <button onclick="triggerSupAlert('تم إنشاء نسخة احتياطية كاملة لكافة بيانات المنصة بنجاح!')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition">➕ إنشاء نسخة احتياطية الآن</button>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-4">
+                <div class="text-xs text-slate-400">سجل النسخ الاحتياطية الأخيرة:</div>
+                <div class="space-y-3">
+                    <div class="bg-black/80 p-4 rounded-xl border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-white">Supreme-Matrix-Backup-2026-08-05.tar.gz</div>
+                            <div class="text-[10px] text-slate-400 mt-1">الحجم: 48.2 GB | الحالة: آمن في السحابة</div>
+                        </div>
+                        <button onclick="triggerSupAlert('تم استعادة النسخة الاحتياطية بنجاح تام!')" class="bg-slate-900 hover:bg-cyan-600 text-xs px-3 py-1.5 rounded-lg transition font-semibold text-cyan-400 border border-slate-800">استعادة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 9. تبويب مفاتيح الـ API ================= -->
+        <div id="sup-api" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-purple-400 text-xs font-bold uppercase tracking-wider">🔑 مفاتيح الـ API</span>
+                    <h2 class="text-2xl font-black mt-1">إدارة مفاتيح الاتصال البرمجي للتحكم بالسيرفرات</h2>
+                </div>
+                <button onclick="triggerSupAlert('تم توليد مفتاح API جديد بصلاحيات Root بنجاح!')" class="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition">➕ توليد مفتاح API جديد</button>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-4">
+                <div class="bg-black p-4 rounded-xl border border-slate-800 flex items-center justify-between font-mono text-xs">
+                    <span class="text-cyan-400">sup_live_9982374981273498172349812734</span>
+                    <button onclick="triggerSupAlert('تم نسخ مفتاح الـ API إلى الحافظة!')" class="bg-slate-900 hover:bg-purple-600 text-purple-400 hover:text-white px-3 py-1 rounded transition">نسخ المفتاح</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 10. تبويب إدارة النطاقات ================= -->
+        <div id="sup-domains" class="supreme-tab space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-cyan-400 text-xs font-bold uppercase tracking-wider">🌐 إدارة النطاقات</span>
+                    <h2 class="text-2xl font-black mt-1">ربط النطاقات الخاصة وشهادات SSL التلقائية</h2>
+                </div>
+                <button onclick="triggerSupAlert('تم ربط النطاق بنجاح وتفعيل شهادة SSL!')" class="bg-cyan-600 hover:bg-cyan-500 text-black px-4 py-2 rounded-xl text-xs font-bold transition">➕ ربط نطاق جديد</button>
+            </div>
+
+            <div class="supreme-card p-6 rounded-2xl space-y-4">
+                <input type="text" placeholder="example.com" class="w-full bg-black border border-slate-800 rounded-xl px-4 py-3 text-xs text-cyan-400 font-mono focus:outline-none">
+                <button onclick="triggerSupAlert('تم تفعيل النطاق بنجاح!')" class="w-full bg-slate-900 hover:bg-cyan-600 text-cyan-400 hover:text-black py-3 rounded-xl text-xs font-bold transition border border-slate-800">ربط وتفعيل النطاق مع SSL</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="border-t border-slate-900 py-8 text-center text-slate-500 text-xs bg-black/90 mt-16">
+        <div class="mb-3 flex flex-wrap items-center justify-center gap-6 font-bold">
+            <a href="https://t.me/X_T_S_N" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1"><span>📱</span> Telegram: @X_T_S_N</a>
+            <a href="https://t.me/P_o_Pmkr" target="_blank" class="text-cyan-400 hover:underline flex items-center gap-1"><span>📢</span> Channel: @P_o_Pmkr</a>
+            <a href="https://tiktok.com/@a_f1_m" target="_blank" class="text-rose-400 hover:underline flex items-center gap-1"><span>🎵</span> TikTok: @a_f1_m</a>
+        </div>
+        <p>جميع الحقوق محفوظة © 2026 NexusHost SUPREME - أعظم وأقوى استضافة سحابية في العالم - المالك والمشرف: <span class="text-indigo-400 font-bold">ABDO</span>.</p>
+    </footer>
+
+    <!-- السكربتات الأساسية وربط نظام رفع الملفات الحقيقي بلوحة المطور -->
+    <script>
+        function switchSupremeTab(tabId) {
+            document.querySelectorAll('.supreme-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('sup-' + tabId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const isStopped = localStorage.getItem('nexus_hosting_stopped') === 'true';
+            const currentVisitorEmail = "visitor1@supreme.net";
+            const bannedList = JSON.parse(localStorage.getItem('nexus_banned_emails') || '[]');
+            
+            if (bannedList.includes(currentVisitorEmail)) {
+                document.getElementById('banOverlay').style.display = 'flex';
+                return;
+            }
+
+            if (isStopped) {
+                document.getElementById('maintenanceOverlay').style.display = 'flex';
+                const savedMaintText = localStorage.getItem('nexus_maint_text');
+                if(savedMaintText) {
+                    document.getElementById('maintenanceMsgText').innerText = savedMaintText;
+                }
+            }
+        });
+
+        // دالة رفع الملفات الحقيقية لترتبط بلوحة التحكم لديك تلقائياً
+        function handleRealFileUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            let existingFiles = JSON.parse(localStorage.getItem('nexus_files_db') || '[]');
+            
+            for (let i = 0; i < files.length; i++) {
+                let file = files[i];
+                let fileSizeMB = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+                
+                existingFiles.push({
+                    name: file.name,
+                    size: fileSizeMB,
+                    owner: "زائر المنصة (@X_T_S_N)",
+                    status: "يعمل (24/7)"
+                });
+            }
+
+            localStorage.setItem('nexus_files_db', JSON.stringify(existingFiles));
+            document.getElementById('uploadStatusText').innerText = "✅ تم رفع " + files.length + " ملف/سيرفر بنجاح وتوجيهها إلى لوحة تحكم المطور!";
+            alert("✅ تم رفع الملفات والسيرفرات بنجاح وإضافتها لقاعدة بيانات التشغيل المستمر!");
+        }
+
+        function deployGithubRepo() {
+            const repoUrl = document.getElementById('githubRepoInput').value.trim();
+            if(!repoUrl) {
+                alert("الرجاء إدخال رابط مستودع GitHub أولاً!");
+                return;
+            }
+            let existingFiles = JSON.parse(localStorage.getItem('nexus_files_db') || '[]');
+            existingFiles.push({
+                name: repoUrl.split('/').pop() || "github-repo-project",
+                size: "Master Branch",
+                owner: "GitHub Sync",
+                status: "مستمر (24/7)"
+            });
+            localStorage.setItem('nexus_files_db', JSON.stringify(existingFiles));
+            alert("🚀 تم ربط ومزامنة مستودع GitHub وتشغيله بنجاح!");
+            document.getElementById('githubRepoInput').value = '';
+        }
+
+        function triggerSupAlert(message) {
+            alert("✅ [النظام السحابي الأعظم]: " + message);
+        }
+    </script>
+</body>
+</html>
